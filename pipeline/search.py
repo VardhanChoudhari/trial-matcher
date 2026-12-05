@@ -72,7 +72,7 @@ def best_per_trial(rows):
     return best
 
 
-def search(text, age, sex, country=None, top_k=5, mode="hybrid"):
+def search(text, age, sex, country=None, top_k=5, mode="vector"):
     """mode: 'hybrid' (vector + keyword, merged with weighted RRF) or 'vector'."""
     vec = model.encode(QUERY_PREFIX + text, normalize_embeddings=True)
     vec_str = "[" + ",".join(f"{x:.6f}" for x in vec) + "]"
