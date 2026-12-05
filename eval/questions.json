@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "query": "58 year old woman with HER2 Positive Breast Carcinoma. HER2-positive breast carcinoma",
+    "age": 58,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT06708910"
+    ]
+  },
+  {
+    "id": 2,
+    "query": "25 year old woman with Locally Advanced Breast Cancer. Histologically confirmed invasive HER2 positive breast cancer, early disease(Stage \u2161A-\u2162) ;",
+    "age": 25,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT04254263"
+    ]
+  },
+  {
+    "id": 3,
+    "query": "19 year old woman with Diabetes Mellitus, Type 1. Not insulin pump user",
+    "age": 19,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT06453928"
+    ]
+  },
+  {
+    "id": 4,
+    "query": "33 year old man with Metastatic Breast Cancer. Female or male patients residing in Spain.",
+    "age": 33,
+    "sex": "MALE",
+    "relevant": [
+      "NCT06991946"
+    ]
+  },
+  {
+    "id": 5,
+    "query": "26 year old man with Melanoma. Complete surgical resection of melanoma must have been performed within 12 weeks before randomization.",
+    "age": 26,
+    "sex": "MALE",
+    "relevant": [
+      "NCT07476326"
+    ]
+  },
+  {
+    "id": 6,
+    "query": "61 year old man with Diabetes Mellitus Type 2, Mild Cognitive Impairment. Education time more than 6 years",
+    "age": 61,
+    "sex": "MALE",
+    "relevant": [
+      "NCT02420470"
+    ]
+  },
+  {
+    "id": 7,
+    "query": "55 year old woman with Breast Cancer, Chest Wall Tumor. Patients must have tissue accessible for serial biopsies;",
+    "age": 55,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT03971045"
+    ]
+  },
+  {
+    "id": 8,
+    "query": "20 year old woman with Metastatic Breast Cancer. WHO physical status 0-1 points, estimated lifetime at least 3 months;",
+    "age": 20,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT04263298"
+    ]
+  },
+  {
+    "id": 9,
+    "query": "19 year old man with Breast Cancer. Patients from the prospective cohort of the study must meet all of the following criteria:",
+    "age": 19,
+    "sex": "MALE",
+    "relevant": [
+      "NCT06930859"
+    ]
+  },
+  {
+    "id": 10,
+    "query": "31 year old man with Metastatic Cancer, Metastatic Lung Cancer. Eligible patients must have:",
+    "age": 31,
+    "sex": "MALE",
+    "relevant": [
+      "NCT06165419"
+    ]
+  },
+  {
+    "id": 11,
+    "query": "50 year old man with Type 2 Diabetes Mellitus (T2D). Completed at least one validated food insecurity screening tool during the study period as part of routine clinical care",
+    "age": 50,
+    "sex": "MALE",
+    "relevant": [
+      "NCT07361341"
+    ]
+  },
+  {
+    "id": 12,
+    "query": "53 year old man with Breast Cancer, Non-small Cell Lung Cancer. Life expectancy \\> 3 months as per the treating physician",
+    "age": 53,
+    "sex": "MALE",
+    "relevant": [
+      "NCT06272864"
+    ]
+  },
+  {
+    "id": 13,
+    "query": "52 year old woman with ER-Positive Breast Cancer, HER2-negative Breast Cancer. Progression on a CDK4/6 inhibitor in combination with an AI immediately prior to the enrollment on this study",
+    "age": 52,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT05305924"
+    ]
+  },
+  {
+    "id": 14,
+    "query": "32 year old woman with Breast Cancer Females. Breast cancer patients undergoing therapeutic breast surgery at Robert Bosch Hospital following an initial diagnosis.",
+    "age": 32,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT07423039"
+    ]
+  },
+  {
+    "id": 15,
+    "query": "46 year old woman with Patients With Cardiovascular Disease, Healthy Participants. for patients with cardiovascular disease:",
+    "age": 46,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT07359664"
+    ]
+  },
+  {
+    "id": 16,
+    "query": "65 year old woman with Breast Cancer, Stage III Breast Cancer. Diagnosed with stage I-III invasive breast cancer",
+    "age": 65,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT05535192"
+    ]
+  },
+  {
+    "id": 17,
+    "query": "45 year old woman with Osteoporosis Secondary, Breast Cancer Females. vitamin D levels below 30 ng/ml (test carried out no more than 6 months prior to the baseline/T0 visit)",
+    "age": 45,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT07256769"
+    ]
+  },
+  {
+    "id": 18,
+    "query": "40 year old woman with T1DM - Type 1 Diabetes Mellitus. Peak C-peptide \\>0.2 nmol/L during a mixed-meal tolerance test (MMTT), or fasting C-peptide \\>0.1 nmol/L.",
+    "age": 40,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT07528105"
+    ]
+  },
+  {
+    "id": 19,
+    "query": "39 year old woman with Diabetes Mellitus, Coronary Arterial Disease (CAD). Patients with acute or chronic coronary syndrome",
+    "age": 39,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT07303439"
+    ]
+  },
+  {
+    "id": 20,
+    "query": "27 year old man with Neoplasms, Cancer. Have received a cancer diagnosis or have been a family caregiver or informal caregiver (i.e., a relative or friend) for someone diagnosed with cancer",
+    "age": 27,
+    "sex": "MALE",
+    "relevant": [
+      "NCT02333604"
+    ]
+  },
+  {
+    "id": 21,
+    "query": "39 year old man with Breast Cancer, Colorectal Cancer. Histologically proven non-metastatic adenocarcinoma of breast, colorectal, ovarian, pancreatic, biliary, or gastric origin,",
+    "age": 39,
+    "sex": "MALE",
+    "relevant": [
+      "NCT07429487"
+    ]
+  },
+  {
+    "id": 22,
+    "query": "23 year old woman with Breast Cancer Early Stage Breast Cancer (Stage 1-3). Histological diagnosis of early breast cancer hormone positive (ER and/or PgR), HER2-negative.",
+    "age": 23,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT06807749"
+    ]
+  },
+  {
+    "id": 23,
+    "query": "42 year old woman with BREAST CANCER, PET/CT. ECOG score 0-2 points",
+    "age": 42,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT06559371"
+    ]
+  },
+  {
+    "id": 24,
+    "query": "24 year old woman with Diabetic Macular Edema, Macular Edema. Diagnosis of diabetes mellitus (type 1 or type 2) according to ADA or WHO diabetic diagnosis criteria",
+    "age": 24,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT04187443"
+    ]
+  },
+  {
+    "id": 25,
+    "query": "52 year old woman with Diabetic Foot Ulcer (DFU), Diabetes Mellitus. Diagnosed with type 1 or type 2 diabetes mellitus.",
+    "age": 52,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT07815275"
+    ]
+  },
+  {
+    "id": 26,
+    "query": "20 year old woman with Metastases to Bone, Metastatic Breast Cancer. Patients with secondary tumor lesion(s) of mammary or pulmonary non-small cell, renal, bladder, thyroid or myeloma bone origin.",
+    "age": 20,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT04170634"
+    ]
+  },
+  {
+    "id": 27,
+    "query": "69 year old woman with Breast Cancer. Having underwent breast-conserving surgery or Modified radical mastectomy with or without sentinel lymph node biopsy or axillary lymph node dissection",
+    "age": 69,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT06568705"
+    ]
+  },
+  {
+    "id": 28,
+    "query": "25 year old woman with Hormonal Receptors Positive, HER2 Negative, Advanced Breast Cancer. To be enrolled in the study, patients should meet the following inclusion criteria:",
+    "age": 25,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT05190094"
+    ]
+  },
+  {
+    "id": 29,
+    "query": "14 year old man with Type 1 Diabetes. Diagnosed with type 1 diabetes for \u2265 12 months",
+    "age": 14,
+    "sex": "MALE",
+    "relevant": [
+      "NCT06516614"
+    ]
+  },
+  {
+    "id": 30,
+    "query": "53 year old woman with Diabetes Mellitus, Type 2, Nicotine Addiction. Adults (18 years or older) with type 2 diabetes",
+    "age": 53,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT07059377"
+    ]
+  },
+  {
+    "id": 31,
+    "query": "58 year old woman with Advanced Breast Cancer. ECOG PS Score: 0\\~1;",
+    "age": 58,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT06433609"
+    ]
+  },
+  {
+    "id": 32,
+    "query": "54 year old man with Diabetic Foot Ulcers (DFUs), Venous Leg Ulcers (VLUs). Has an open wound or ulceration, preferably with tunneling or undermining.",
+    "age": 54,
+    "sex": "MALE",
+    "relevant": [
+      "NCT06939673"
+    ]
+  },
+  {
+    "id": 33,
+    "query": "22 year old man with Kidney Diseases, Food/Nutrition Insecurity. Positive screen for nutrition insecurity (e.g., Tufts screener)",
+    "age": 22,
+    "sex": "MALE",
+    "relevant": [
+      "NCT07194733"
+    ]
+  },
+  {
+    "id": 34,
+    "query": "32 year old woman with Diabetic Foot Ulcers (DFUs). Adequate vascular perfusion as evidenced by one of the following:",
+    "age": 32,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT07565506"
+    ]
+  },
+  {
+    "id": 35,
+    "query": "23 year old man with Diabetes, Diabetic Kidney Disease. For all participant :",
+    "age": 23,
+    "sex": "MALE",
+    "relevant": [
+      "NCT06846034"
+    ]
+  },
+  {
+    "id": 36,
+    "query": "45 year old woman with Obesity, Abdominal, Diabetes. Female patients with a retained indication for bariatric surgery (BMI \\> 40 kg/m2 or BMI \\> 35 kg/m2 with complication(s) amenable to improvement by surgery)",
+    "age": 45,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT05966727"
+    ]
+  },
+  {
+    "id": 37,
+    "query": "8 year old woman with Kidney Diseases. Documented diagnosis of primary kidney disease",
+    "age": 8,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT05036850"
+    ]
+  },
+  {
+    "id": 38,
+    "query": "26 year old woman with Weight Loss, Gestational Diabetes Mellitus in Pregnancy. BMI of 25 kg/m2 to 45 kg/m2",
+    "age": 26,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT06948825"
+    ]
+  },
+  {
+    "id": 39,
+    "query": "47 year old woman with Health Problems in Pregnancy, Pregnancy Outcomes. Pregnant women, 6-13\\^+6 gestational weeks",
+    "age": 47,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT06234332"
+    ]
+  },
+  {
+    "id": 40,
+    "query": "28 year old woman with Diabetes, Type 1 Diabetes. Type 1 diabetes (T1D) duration \u2265 6 months",
+    "age": 28,
+    "sex": "FEMALE",
+    "relevant": [
+      "NCT05734313"
+    ]
+  }
+]

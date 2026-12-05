@@ -7,6 +7,14 @@ DB = dict(host="127.0.0.1", port=5433, dbname="postgres",
           user="postgres", password="postgres")
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 RRF_K = 60
+VEC_WEIGHT = 1.0
+FTS_WEIGHT = 0.5
+
+STOP = {"year", "years", "old", "man", "woman", "male", "female", "with",
+        "patient", "patients", "subject", "subjects", "have", "has", "the",
+        "and", "for", "who", "are", "was", "not", "any", "history", "no",
+        "diagnosed", "diagnosis", "participants", "participant", "adult",
+        "adults", "type"}
 
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 
@@ -34,14 +42,24 @@ FTS_SQL = f"""
     FROM trial_chunks c JOIN trials t USING (nct_id)
     WHERE {FILTERS}
       AND c.tsv @@ to_tsquery('english', %(q)s)
-    ORDER BY ts_rank(c.tsv, to_tsquery('english', %(q)s)) DESC
+    ORDER BY ts_rank_cd(c.tsv, to_tsquery('english', %(q)s)) DESC
     LIMIT 300
 """
 
 
+def db_connect():
+    """Connect and make pgvector keep scanning the index until filters are satisfied."""
+    conn = psycopg2.connect(**DB)
+    with conn.cursor() as cur:
+        cur.execute("SET hnsw.iterative_scan = strict_order")
+        cur.execute("SET hnsw.ef_search = 200")
+    return conn
+
+
 def to_or_query(text):
-    """'type 2 diabetes on metformin' -> 'type | diabetes | metformin' (OR of words)."""
-    words = {w.lower() for w in re.findall(r"[A-Za-z]{3,}", text)}
+    """Keep only meaningful words, joined with OR."""
+    words = {w.lower() for w in re.findall(r"[A-Za-z0-9]{3,}", text)}
+    words = {w for w in words if w not in STOP}
     return " | ".join(sorted(words))
 
 
@@ -55,25 +73,28 @@ def best_per_trial(rows):
 
 
 def search(text, age, sex, country=None, top_k=5, mode="hybrid"):
-    """mode: 'hybrid' (vector + keyword, merged with RRF) or 'vector' (vector only)."""
+    """mode: 'hybrid' (vector + keyword, merged with weighted RRF) or 'vector'."""
     vec = model.encode(QUERY_PREFIX + text, normalize_embeddings=True)
     vec_str = "[" + ",".join(f"{x:.6f}" for x in vec) + "]"
     params = {"v": vec_str, "age": age, "sex": sex.upper(),
               "country": country, "q": to_or_query(text)}
 
-    with psycopg2.connect(**DB) as conn, conn.cursor() as cur:
-        cur.execute(VECTOR_SQL, params)
-        vec_best = best_per_trial(cur.fetchall())
-        fts_best = {}
-        if mode == "hybrid" and params["q"]:
-            cur.execute(FTS_SQL, params)
-            fts_best = best_per_trial(cur.fetchall())
+    conn = db_connect()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(VECTOR_SQL, params)
+            vec_best = best_per_trial(cur.fetchall())
+            fts_best = {}
+            if mode == "hybrid" and params["q"]:
+                cur.execute(FTS_SQL, params)
+                fts_best = best_per_trial(cur.fetchall())
+    finally:
+        conn.close()
 
-    # Reciprocal Rank Fusion: score = sum of 1 / (K + rank) over both lists
     scores, info = {}, {}
-    for source in (vec_best, fts_best):
+    for source, weight in ((vec_best, VEC_WEIGHT), (fts_best, FTS_WEIGHT)):
         for rank, (nct, data) in enumerate(source.items(), start=1):
-            scores[nct] = scores.get(nct, 0) + 1 / (RRF_K + rank)
+            scores[nct] = scores.get(nct, 0) + weight / (RRF_K + rank)
             info.setdefault(nct, data)
 
     ranked = sorted(scores, key=scores.get, reverse=True)[:top_k]
