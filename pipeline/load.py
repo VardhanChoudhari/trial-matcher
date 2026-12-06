@@ -1,11 +1,13 @@
 # pipeline/load.py
-import json, glob, pathlib
+import os, json, glob, pathlib
 import psycopg2
 from psycopg2.extras import Json, execute_values
 from clean import parse_study
 
-DB = dict(host="127.0.0.1", port=5433, dbname="postgres",
-          user="postgres", password="postgres")
+DB = dict(host=os.environ.get("DB_HOST", "127.0.0.1"),
+          port=int(os.environ.get("DB_PORT", "5433")),
+          dbname="postgres", user="postgres",
+          password=os.environ.get("DB_PASSWORD", "postgres"))
 RAW_DIR = pathlib.Path(__file__).resolve().parent.parent / "data" / "raw"
 
 

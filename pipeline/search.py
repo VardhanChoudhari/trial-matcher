@@ -1,10 +1,12 @@
 # pipeline/search.py
-import re
+import os, re
 import psycopg2
 from sentence_transformers import SentenceTransformer
 
-DB = dict(host="127.0.0.1", port=5433, dbname="postgres",
-          user="postgres", password="postgres")
+DB = dict(host=os.environ.get("DB_HOST", "127.0.0.1"),
+          port=int(os.environ.get("DB_PORT", "5433")),
+          dbname="postgres", user="postgres",
+          password=os.environ.get("DB_PASSWORD", "postgres"))
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 RRF_K = 60
 VEC_WEIGHT = 1.0
@@ -73,7 +75,7 @@ def best_per_trial(rows):
 
 
 def search(text, age, sex, country=None, top_k=5, mode="vector"):
-    """mode: 'hybrid' (vector + keyword, merged with weighted RRF) or 'vector'."""
+    """mode: 'vector' (default) or 'hybrid' (vector + keyword, weighted RRF)."""
     vec = model.encode(QUERY_PREFIX + text, normalize_embeddings=True)
     vec_str = "[" + ",".join(f"{x:.6f}" for x in vec) + "]"
     params = {"v": vec_str, "age": age, "sex": sex.upper(),

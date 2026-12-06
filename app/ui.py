@@ -1,6 +1,9 @@
 # app/ui.py
+import os
 import requests
 import streamlit as st
+
+API_URL = os.environ.get("API_URL", "http://127.0.0.1:8000")
 
 st.set_page_config(page_title="Clinical Trial Matcher")
 st.title("Clinical Trial Matcher")
@@ -15,7 +18,7 @@ country = col3.text_input("Country (optional)")
 
 if st.button("Find trials"):
     with st.spinner("Searching and checking eligibility (about a minute)..."):
-        r = requests.post("http://127.0.0.1:8000/match", timeout=600,
+        r = requests.post(f"{API_URL}/match", timeout=600,
                           json={"description": desc, "age": int(age), "sex": sex,
                                 "country": country or None})
     if r.status_code != 200:

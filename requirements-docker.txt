@@ -1,0 +1,8 @@
+requests
+psycopg2-binary
+python-dotenv
+sentence-transformers
+fastapi
+uvicorn
+streamlit
+prefect

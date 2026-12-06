@@ -38,3 +38,4 @@ CREATE TABLE IF NOT EXISTS trial_chunks (
 CREATE INDEX IF NOT EXISTS idx_chunks_tsv ON trial_chunks USING GIN (tsv);
 CREATE INDEX IF NOT EXISTS idx_trials_status ON trials(status);
 CREATE INDEX IF NOT EXISTS idx_loc_country ON trial_locations(country);
+CREATE INDEX IF NOT EXISTS idx_chunks_emb ON trial_chunks USING hnsw (embedding vector_cosine_ops);
